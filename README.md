@@ -181,6 +181,6 @@ node build/mc-tools/node_modules/mc-asset/bin/mc-asset.js render art/star_core.g
 
 For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
 
-## License
+## 许可证
 
-仓库原有的 [MIT 许可证](LICENSE) 已保留。模组的 [fabric.mod.json](src/main/resources/fabric.mod.json) 声明为 CC0-1.0，构建时会将 [CC0 原文](LICENSE-CC0) 打入模组 JAR。
+本项目采用 [MIT 许可证](LICENSE)。

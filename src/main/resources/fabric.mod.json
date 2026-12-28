@@ -4,7 +4,7 @@
 	"version": "${version}",
 	"name": "Codex of Fate",
 	"description": "Open the Grimoire of the Watcher and call down Final Judgment on nearby surface mobs.",
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/codex-of-fate/icon.png",
 	"environment": "*",
 	"entrypoints": {

@@ -82,12 +82,14 @@ java {
 	targetCompatibility = JavaVersion.VERSION_21
 }
 
-jar {
-	def projectName = project.name
-	inputs.property "projectName", projectName
+['jar', 'sourcesJar'].each { taskName ->
+	tasks.named(taskName, Jar) {
+		def projectName = project.name
+		inputs.property "projectName", projectName
 
-	from("LICENSE-CC0") {
-		rename { "LICENSE_$projectName" }
+		from("LICENSE") {
+			rename { "LICENSE_$projectName" }
+		}
 	}
 }
 

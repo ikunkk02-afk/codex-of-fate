@@ -20,7 +20,7 @@
         "kind": "authored",
         "url_or_tool": "art/wheel.mjs with mc-asset 0.7.0",
         "prompt_or_source_record": "art/wheel/severance.grid",
-        "license": "CC0-1.0"
+        "license": "MIT"
       },
       "verification": {
         "native_scale_reviewed": true,
@@ -42,7 +42,7 @@
       "source": {
         "kind": "authored",
         "url_or_tool": "GLSL 150 and Deathmark.java",
-        "license": "CC0-1.0"
+        "license": "MIT"
       },
       "verification": {
         "in_engine_reviewed": true,
