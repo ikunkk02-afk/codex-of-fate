@@ -1,0 +1,10 @@
+{
+  "vertex": "codex-of-fate:rite_spirit",
+  "fragment": "codex-of-fate:rite_spirit",
+  "attributes": ["Position", "UV0", "Color"],
+  "samplers": [{"name": "Sampler0"}],
+  "uniforms": [
+    {"name": "Transform", "type": "matrix4x4", "count": 16, "values": [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name": "SpiritTime", "type": "float", "count": 1, "values": [0]}
+  ]
+}

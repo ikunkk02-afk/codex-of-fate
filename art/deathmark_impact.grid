@@ -1,0 +1,26 @@
+[palette]
+. = transparent
+D = #A22631 role=outline
+R = #E92D3C role=shadow
+O = #FC7037 role=base
+G = #FFBB55 role=light
+Y = #FFF1A0 role=light
+W = #FFFFF3 role=highlight
+
+[grid]
+........R.......
+........O.......
+........G.....O.
+...O...GY....GR.
+...GO..YY...OR..
+....YG.YG..G....
+.....GYWYYG..OG.
+..OGYYWWWYYGGO..
+RGOOGYYWWYGOOORD
+....RYYYYG.R....
+...OG.OYGO..OD..
+..OR...YG...DR..
+.R.....GO.....D.
+.......OR.......
+.......R........
+.......D........

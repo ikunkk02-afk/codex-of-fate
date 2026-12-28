@@ -1,0 +1,34 @@
+package shouyun.codex.of.fate.client.mixin;
+
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import net.minecraft.client.Camera;
+import net.minecraft.client.renderer.GameRenderer;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import shouyun.codex.of.fate.client.RiteCamera;
+import shouyun.codex.of.fate.client.MeteorCamera;
+
+@Mixin(GameRenderer.class)
+abstract class RiteFovMixin {
+	@ModifyReturnValue(method="getDepthFar", at=@At("RETURN"))
+	private float codexOfFate$farPlane(float original) {
+		return MeteorCamera.active() ? Math.max(768,original) : original;
+	}
+
+	@ModifyReturnValue(method="shouldRenderBlockOutline", at=@At("RETURN"))
+	private boolean codexOfFate$hideOutline(boolean original) {
+		return original && !MeteorCamera.active();
+	}
+
+	@Inject(method="bobView", at=@At("HEAD"), cancellable=true)
+	private void codexOfFate$steadyLens(CallbackInfo ci) {
+		if (MeteorCamera.active()) ci.cancel();
+	}
+
+	@ModifyReturnValue(method="getFov", at=@At("RETURN"))
+	private double codexOfFate$riteFov(double original, Camera camera, float partial, boolean world) {
+		return world ? MeteorCamera.fov(camera, partial, RiteCamera.fov(camera, partial, original)) : original;
+	}
+}

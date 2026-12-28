@@ -1,0 +1,11 @@
+{
+  "vertex": "codex-of-fate:rift_impact",
+  "fragment": "codex-of-fate:rite_lens",
+  "attributes": ["Position", "UV0"],
+  "samplers": [{"name": "Sampler0"}],
+  "uniforms": [
+    {"name": "Stage", "type": "float", "count": 1, "values": [0]},
+    {"name": "Light", "type": "float", "count": 3, "values": [0.5,0.5,0]},
+    {"name": "Lens", "type": "float", "count": 3, "values": [1,0,0]}
+  ]
+}

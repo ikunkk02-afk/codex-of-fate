@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "Minecraft 1.21.1 Fabric. Gold broken ring, red eye and a diagonal ivory cut. Match the existing wheel and grimoire at HUD scale.",
+  "assets": [
+    {
+      "id": "severance",
+      "role": "Deathmark wheel and mana HUD glyph",
+      "path": "src/client/resources/assets/codex-of-fate/textures/gui/severance.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "16x16",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "collision": "none",
+        "states": "shared artwork, wheel draws selection and hover"
+      },
+      "source": {
+        "kind": "authored",
+        "url_or_tool": "art/wheel.mjs with mc-asset 0.7.0",
+        "prompt_or_source_record": "art/wheel/severance.grid",
+        "license": "CC0-1.0"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "id": "deathmark",
+      "role": "Hand seal, strike and execution",
+      "path": "src/client/resources/assets/codex-of-fate/shaders/core/deathmark.fsh",
+      "status": "verified",
+      "technical": {
+        "anchor": "hand and victim center",
+        "alpha": true,
+        "collision": "visual only",
+        "states": "Concentric rotating rings, eye, slash and sparks driven by use time and impact time."
+      },
+      "source": {
+        "kind": "authored",
+        "url_or_tool": "GLSL 150 and Deathmark.java",
+        "license": "CC0-1.0"
+      },
+      "verification": {
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true
+      }
+    }
+  ],
+  "audio": "References Minecraft sound events at runtime. No additional recording is distributed in the mod."
+}

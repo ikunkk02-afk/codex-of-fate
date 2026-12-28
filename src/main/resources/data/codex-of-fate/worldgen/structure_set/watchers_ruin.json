@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "codex-of-fate:watchers_ruin",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 13,
+    "salt": 76124197
+  }
+}

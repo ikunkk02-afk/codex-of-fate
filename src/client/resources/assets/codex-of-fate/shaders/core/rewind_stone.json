@@ -1,0 +1,9 @@
+{
+  "vertex": "codex-of-fate:rewind_stone",
+  "fragment": "codex-of-fate:rewind_stone",
+  "attributes": ["Position","Color","UV0","UV2"],
+  "samplers": [{"name":"Sampler0"}],
+  "uniforms": [
+    {"name":"Transform","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}
+  ]
+}

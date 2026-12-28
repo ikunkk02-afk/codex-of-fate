@@ -1,0 +1,96 @@
+{
+  "deathmark.slice": {
+    "subtitle": "subtitles.codex-of-fate.deathmark.slice",
+    "sounds": [
+      {"name":"codex-of-fate:deathmark/slice1","preload":true},
+      {"name":"codex-of-fate:deathmark/slice2","preload":true},
+      {"name":"codex-of-fate:deathmark/slice3","preload":true}
+    ]
+  },
+  "deathmark.crush": {
+    "subtitle": "subtitles.codex-of-fate.deathmark.crush",
+    "sounds": [
+      {"name":"codex-of-fate:deathmark/crush1","preload":true},
+      {"name":"codex-of-fate:deathmark/crush2","preload":true}
+    ]
+  },
+  "deathmark.cleave": {
+    "subtitle": "subtitles.codex-of-fate.deathmark.cleave",
+    "sounds": [{"name":"codex-of-fate:deathmark/cleave","preload":true}]
+  },
+  "rewind.reverse": {
+    "subtitle": "subtitles.codex-of-fate.rewind.reverse",
+    "sounds": [{"name":"codex-of-fate:rewind/reverse","preload":true}]
+  },
+  "rewind.seal": {
+    "subtitle": "subtitles.codex-of-fate.rewind.seal",
+    "sounds": [{"name":"codex-of-fate:rewind/seal","preload":true}]
+  },
+  "rewind.tick": {
+    "subtitle": "subtitles.codex-of-fate.rewind.tick",
+    "sounds": [{"name":"codex-of-fate:rewind/tick","preload":true}]
+  },
+  "meteor.gather": {
+    "subtitle": "subtitles.codex-of-fate.meteor.gather",
+    "sounds": [
+      {
+        "name": "codex-of-fate:meteor/gather",
+        "preload": true
+      }
+    ]
+  },
+  "meteor.fall": {
+    "subtitle": "subtitles.codex-of-fate.meteor.fall",
+    "sounds": [
+      {
+        "name": "codex-of-fate:meteor/fall",
+        "preload": true
+      }
+    ]
+  },
+  "meteor.impact": {
+    "subtitle": "subtitles.codex-of-fate.meteor.impact",
+    "sounds": [
+      {
+        "name": "codex-of-fate:meteor/impact",
+        "preload": true
+      }
+    ]
+  },
+  "rite.storm": {
+    "subtitle": "subtitles.codex-of-fate.rite.storm",
+    "sounds": [
+      {
+        "name": "codex-of-fate:rite/storm",
+        "preload": true
+      }
+    ]
+  },
+  "rite.procession": {
+    "subtitle": "subtitles.codex-of-fate.rite.procession",
+    "sounds": [
+      {
+        "name": "codex-of-fate:rite/procession",
+        "preload": true
+      }
+    ]
+  },
+  "rite.gaze": {
+    "subtitle": "subtitles.codex-of-fate.rite.gaze",
+    "sounds": [
+      {
+        "name": "codex-of-fate:rite/gaze",
+        "preload": true
+      }
+    ]
+  },
+  "rite.binding": {
+    "subtitle": "subtitles.codex-of-fate.rite.binding",
+    "sounds": [
+      {
+        "name": "codex-of-fate:rite/binding",
+        "preload": true
+      }
+    ]
+  }
+}

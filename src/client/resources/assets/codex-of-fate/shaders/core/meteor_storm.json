@@ -1,0 +1,20 @@
+{
+  "vertex": "codex-of-fate:meteor_storm",
+  "fragment": "codex-of-fate:meteor_storm",
+  "attributes": ["Position", "UV0"],
+  "samplers": [{"name":"Sampler0"},{"name":"Sampler1"},{"name":"Sampler2"},{"name":"Sampler3"},{"name":"Sampler4"},{"name":"Sampler5"}],
+  "uniforms": [
+    {"name":"Project", "type":"matrix4x4", "count":16, "values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"Unproject", "type":"matrix4x4", "count":16, "values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"eye", "type":"float", "count":3, "values":[0,0,0]},
+    {"name":"HeadsA", "type":"matrix4x4", "count":16, "values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"HeadsB", "type":"matrix4x4", "count":16, "values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"TailsA", "type":"matrix4x4", "count":16, "values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"TailsB", "type":"matrix4x4", "count":16, "values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"ViewRadius", "type":"float", "count":1, "values":[144]},
+    {"name":"Forward", "type":"float", "count":2, "values":[0,0]},
+    {"name":"BirthA", "type":"float", "count":4, "values":[0,0,0,0]},
+    {"name":"BirthB", "type":"float", "count":4, "values":[0,0,0,0]},
+    {"name":"Fall", "type":"float", "count":4, "values":[0,0,0,0]}
+  ]
+}

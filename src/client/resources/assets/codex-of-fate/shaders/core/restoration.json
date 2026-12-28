@@ -1,0 +1,10 @@
+{
+  "vertex": "codex-of-fate:restoration",
+  "fragment": "codex-of-fate:restoration",
+  "attributes": ["Position", "UV0"],
+  "samplers": [{"name": "Sampler0"}],
+  "uniforms": [
+    {"name": "Origin", "type": "float", "count": 2, "values": [0,0.686]},
+    {"name": "Phase", "type": "float", "count": 4, "values": [0,0,0,1]}
+  ]
+}

@@ -1,0 +1,30 @@
+[palette]
+. = transparent
+D = #0F3242 role=outline
+S = #10545F role=shadow
+B = #0F8D78 role=dark
+J = #1DCC91 role=base
+L = #6EFAC1 role=light
+I = #D1FFE0 role=highlight
+O = #AE6037 role=dark
+G = #F8AC43 role=base
+Y = #FFE27A role=light
+W = #FFF9CC role=highlight
+
+[grid]
+.......II.......
+......ILJJ......
+..II.ILJJB..L...
+.ILLJ.JBB.LLJJ..
+.LJJB..Y..JJBBS.
+IJBB.W.YG.G.SLLJ
+JJ..LYGYGG.J.JJB
+B..IJ.YYG.LJ..B.
+..LJB..YG.JBS...
+...B..WYG..S....
+.I...WYGGG....I.
+.L..YYG.GGG..J..
+..JGY..I..OGJ...
+...JLJ.IJ.JB....
+.....BJLJB......
+......JJB.......

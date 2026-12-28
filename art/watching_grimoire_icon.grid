@@ -1,0 +1,31 @@
+[palette]
+. = transparent
+D = #21152F role=outline
+V = #473061 role=shadow
+P = #774899 role=base
+H = #AD79BE role=light
+B = #6E3630 role=outline
+G = #C47837 role=base
+Y = #FFCD67 role=light
+W = #FFF1A0 role=highlight
+T = #800C30 role=dark
+C = #E11630 role=accent
+A = #FF8D77 role=highlight
+
+[grid]
+.........VBBB...
+.....VVVVPWYB...
+.VVVVHHPPPPYGD..
+VYWPPPPYYPPVVD..
+VGYPPVYDDYVVPVD.
+.VPVYDTCDCTYPVD.
+.VPVDAACDCCDGVD.
+.DYVVGTCDTGVPVGD
+.DGVPPYGGYVVPWYD
+..DVVPPPPVVDDGBD
+..DGYVVDDDDWWYBD
+..DBDDDWWYYGGBD.
+...DBYYTDGBBD...
+....DBBTCDD.....
+.......TC.......
+.......T........

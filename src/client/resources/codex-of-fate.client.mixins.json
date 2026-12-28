@@ -1,0 +1,22 @@
+{
+	"required": true,
+	"package": "shouyun.codex.of.fate.client.mixin",
+	"plugin": "shouyun.codex.of.fate.client.CodexClientMixins",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"PunchyPackMixin",
+		"RiteFovMixin",
+		"StarfallCacheAccess",
+		"MeteorViewMixin", "MeteorDepthMixin", "SodiumMeteorViewMixin",
+		"RiteCloudMixin", "RiteOfferingMixin",
+		"RiftSplitMixin", "RiftPoofMixin",
+		"DeathmarkPoseMixin", "DeathmarkItemsMixin", "DeathmarkRecoilMixin", "WheelKeyMixin",
+		"ExampleClientMixin", "BloodSkyMixin", "BloodFogMixin", "JudgmentSkyMixin", "RiftMouseMixin", "RiteCameraMixin", "RiteHudMixin", "RiftHandsMixin", "RiftReleaseMixin", "RiftImpactMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,0 +1,11 @@
+{
+  "vertex": "codex-of-fate:judgment",
+  "fragment": "codex-of-fate:judgment",
+  "attributes": ["Position", "UV0"],
+  "samplers": [{"name": "Sampler0"}],
+  "uniforms": [
+    {"name": "EyeTransform", "type": "matrix4x4", "count": 16, "values": [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name": "Lids", "type": "float", "count": 4, "values": [0,0,0,0]},
+    {"name": "Pulse", "type": "float", "count": 3, "values": [0,0,0]}
+  ]
+}

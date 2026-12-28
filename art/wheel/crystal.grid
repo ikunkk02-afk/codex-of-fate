@@ -1,0 +1,20 @@
+[palette]
+. = transparent
+D = #172950 role=outline
+B = #1D54AA role=shadow
+S = #208DEA role=base
+A = #47DAFF role=light
+I = #D0FFFF role=highlight
+W = #FFFFFF role=highlight
+
+[grid]
+....I....
+...IAI...
+..IWAAI..
+.IWIASAA.
+IAWIASSSA
+AIWASSBSB
+.AASSBBB.
+..ASBSB..
+...ASB...
+....B....
