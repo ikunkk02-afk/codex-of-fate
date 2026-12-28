@@ -24,6 +24,7 @@ public class CodexOfFate implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		Mana.register();
+		TravelCast.register();
 		SelectSpell.register();
 		PayloadTypeRegistry.playS2C().register(Severance.TYPE, Severance.CODEC);
 		EarthRift.register();

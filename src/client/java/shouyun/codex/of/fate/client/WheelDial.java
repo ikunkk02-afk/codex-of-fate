@@ -13,8 +13,8 @@ import shouyun.codex.of.fate.Spell;
 /** The wedges, tick marks, highlights and pointer share a single translucent GUI batch. */
 final class WheelDial {
 	private static final Spell[] ORDER = Spell.WHEEL.toArray(Spell[]::new);
-	// Three 60° wedges share the upper right half. Keep all four original cardinal gestures.
-	private static final int[] EDGES = {-135, -75, -15, 45, 135, 225};
+	// Preserve the original five gestures, with travel at upper left and lower right.
+	private static final int[] EDGES = {-113, -67, -23, 23, 67, 120, 202, 247};
 
 	private static int middle(int index) {
 		return (EDGES[index] + EDGES[index+1]) / 2;
@@ -57,7 +57,7 @@ final class WheelDial {
 			view.project(x, y + (i == 0 ? 17 : 18), top(raised), dial.projected);
 			int color = active ? 0xffffffff : equipped == spell ? GOLD : 0xffdeedf4;
 			label(gui, font, Component.translatable(spell.key + ".name"), dial.projected.x, dial.projected.y,
-					color, 1, i == 0 || i == 3 ? 70 : 48);
+					color, 1, spell == Spell.JUDGMENT || spell == Spell.METEOR ? 70 : 48);
 		}
 		Spell focus = hovered == null ? equipped : hovered;
 		boolean low = mana < focus.cost;

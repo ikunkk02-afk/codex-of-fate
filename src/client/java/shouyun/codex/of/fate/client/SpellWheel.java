@@ -16,6 +16,7 @@ import org.lwjgl.glfw.GLFW;
 import shouyun.codex.of.fate.Mana;
 import shouyun.codex.of.fate.SelectSpell;
 import shouyun.codex.of.fate.Spell;
+import shouyun.codex.of.fate.TravelCast;
 
 /** A non-pausing screen keeps mouse movements and clicks out of the spell and camera handlers. */
 public final class SpellWheel extends Screen {
@@ -79,7 +80,7 @@ public final class SpellWheel extends Screen {
 
 	private static boolean ready(Minecraft mc) {
 		return mc.player != null && mc.player.isAlive() && !mc.player.isSpectator() && !mc.player.isUsingItem()
-				&& mc.isWindowActive() && mc.getOverlay() == null && !RiteScene.inputLocked();
+				&& mc.isWindowActive() && mc.getOverlay() == null && !RiteScene.inputLocked() && !TravelCast.busy(mc.player);
 	}
 
 	private boolean valid() {
@@ -175,7 +176,9 @@ public final class SpellWheel extends Screen {
 		gui.pose().scale(size, size, 1);
 		String hint = hovered == null ? "wheel.codex-of-fate.aim" : "wheel.codex-of-fate.hint";
 		WheelDial.draw(gui, font, view, equipped, hovered, mana, pointer, hover,
-				Component.translatable(hint, OPEN.getTranslatedKeyMessage()));
+				hovered != null && hovered.movement()
+						? Component.translatable(hovered.key + ".hint", OPEN.getTranslatedKeyMessage(), TravelView.key())
+						: Component.translatable(hint, OPEN.getTranslatedKeyMessage()));
 		gui.pose().popPose();
 	}
 }

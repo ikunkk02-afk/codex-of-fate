@@ -32,6 +32,8 @@ public final class RiftChecks {
 		check(Spell.WHEEL.size() == Spell.values().length && Spell.WHEEL.containsAll(List.of(Spell.values())), "wheel coverage");
 		checkSeverance();
 		checkWheelSelection(book);
+		checkTravel();
+		checkWake();
 		check(new RiftRange(999, 99).equals(new RiftRange(256, 4)), "oversized swipe");
 		check(new RiftRange(-1, -2).equals(new RiftRange(1, 0)), "negative swipe");
 		check(RiftRange.DEFAULT.width() == 3 && RiftRange.DEFAULT.distance() == 32, "default cut");
@@ -95,9 +97,141 @@ public final class RiftChecks {
 				check(data.contains("codex-of-fate:restore") == (to == Spell.RESTORE), "stale restore selection");
 				check(data.contains("codex-of-fate:meteor") == (to == Spell.METEOR), "stale meteor selection");
 				check(data.contains("codex-of-fate:severance") == (to == Spell.SEVERANCE), "stale deathmark selection");
+				check(data.contains("codex-of-fate:shadow") == (to == Spell.SHADOW), "stale shadow selection");
+				check(data.contains("codex-of-fate:passage") == (to == Spell.PASSAGE), "stale passage selection");
 				check(data.getString("owner").equals("test"), "preserve unrelated data");
 				check(Spell.current(other) == Spell.JUDGMENT, "selection leaked to another book");
 			}
+		}
+	}
+
+	private static void checkWake() {
+		var ink = new ShadowWake();
+		Vec3 feet = new Vec3(-30, 70, -4);
+		ink.tick(feet, 179, 0);
+		ink.tick(feet, -179, 0);
+		check(Math.abs(ink.flow(1).turn()) < 2, "no spin crossing the yaw seam");
+		ink.tick(feet, -107, 30);
+		check(ink.flow(1).turn() > 35 && ink.flow(1).pitchLag() > 12, "stationary turn and pitch carry inertia");
+		boolean rebound = false;
+		for (int i=0; i<30; i++) {
+			ink.tick(feet, -107, 30);
+			rebound |= ink.flow(1).turn() < -1;
+		}
+		check(rebound && Math.abs(ink.flow(1).turn()) < .05, "damped recovery after turning");
+		feet = feet.add(40,0,10);
+		ink.tick(feet,0,0);
+		for (int i=0; i<36; i++) {
+			feet = feet.add(0,0,.47);
+			ink.tick(feet,0,0);
+		}
+		var tail = ink.node(0,ShadowWake.LINKS,1);
+		check(feet.z-tail.z > 3.4 && ink.flow(1).displacement().z < -.18, "wake stretches against movement");
+		ink.tick(feet,0,0);
+		check(ink.node(0,ShadowWake.LINKS,0).equals(tail) && ink.node(0,ShadowWake.LINKS,1).z > tail.z,
+				"momentum carries the tip after stopping");
+		for (int i=0; i<28; i++) ink.tick(feet,0,0);
+		check(ink.flow(1).displacement().length() < .01 && feet.z-ink.node(0,ShadowWake.LINKS,1).z < 2,
+				"ink returns to the caster");
+		for (int i=0; i<60; i++) {
+			feet = feet.add(i%2==0 ? .5 : -.5,i%7==0 ? 1 : 0,.15);
+			ink.tick(feet, 55*i, i%3==0 ? -80 : 65);
+			for (int line=0; line<ShadowWake.STRANDS; line++) {
+				for (int j=1; j<=ShadowWake.LINKS; j++)
+					check(ink.node(line,j,.375f).distanceTo(ink.node(line,j-1,.375f)) <= .311,
+							"bounded strand length during fast turns on steps");
+			}
+		}
+		feet = feet.add(800,50,-700);
+		ink.tick(feet,30,0);
+		check(ink.node(0,ShadowWake.LINKS,0).distanceTo(feet) < 2 && ink.flow(1).speed().lengthSqr()==0,
+				"reset wake on teleport");
+	}
+
+	private static void checkTravel() {
+		check(Spell.SHADOW.movement() && Spell.PASSAGE.movement() && !Spell.RIFT.movement(), "V only on movement spells");
+		check(Shadow.DURATION == 200 && Shadow.HOLD == 8, "shadow lasts ten seconds after hold");
+		check(Passage.SCALE == 8 && Passage.HANDS < Passage.WINDOW && Passage.RIP < Passage.HANDS, "door timing");
+		check(TearTimeline.grip(9) == 1 && TearTimeline.reach(9) == 1 && TearTimeline.aperture(9) == 0, "catch the seam");
+		int snap = TearTimeline.SNAP;
+		check(Passage.WINDOW - Passage.RIP == 210, "full free-entry window after tear");
+		float cut = TearTimeline.CUT;
+		check(TearTimeline.aperture(cut) > .8f && TearTimeline.aperture(cut) < .9f &&
+				TearTimeline.grip(cut) > .75f && TearTimeline.split(cut) < 1, "cut just before releasing the seam");
+		check(TearTimeline.kick(snap-1) == 0 && TearTimeline.kick(snap) == 1 &&
+				TearTimeline.kick(cut) > .5f && TearTimeline.kick(Passage.RIP+4) == 0, "one impulse spanning the cut");
+		check(TearTimeline.strain(snap-7) > TearTimeline.strain(snap-2) && TearTimeline.split(snap-2) == 0, "resistance before break");
+		check(TearTimeline.aperture(snap+3) > 1 && TearTimeline.split(Passage.RIP) == 1, "snap and overshoot");
+		check(TearTimeline.spread(9) > .4 && TearTimeline.spread(snap-7) < 0 &&
+				TearTimeline.spread(snap+3) < -1, "catch, pull against resistance and throw both arms apart");
+		check(TearTimeline.reach(Passage.HANDS) == 0 && TearTimeline.aperture(Passage.HANDS) == 1, "portal settles");
+		var home = new Vec3(7, 70, -30);
+		var far = home.add(-60, 10, 35);
+		var enter = new Passage(home, far, Passage.Phase.ENTER, 0);
+		var exit = new Passage(home, far, Passage.Phase.EXIT, 0);
+		var walk = new Passage(home, far, Passage.Phase.WALK, 0);
+		var arrive = new Passage(home, far, Passage.Phase.ARRIVE, 0);
+		check(Threshold.sample(exit, Passage.RIP-.25f) == null, "complete both grips before crossing");
+		check(Threshold.sample(enter, 12).turn() == 1 && Threshold.sample(enter, 12).stride() > .8f
+				&& Threshold.sample(enter, 22).stride() < 0, "shoulder first, then trailing leg");
+		for (int frames : new int[]{24, 60, 144}) {
+			int closeFlash = 0, wideFlash = 0;
+			float lastPull = 0;
+			for (int frame=0; frame*20 < frames*Passage.HANDS; frame++) {
+				float t = 20f*frame/frames;
+				float pull = TearTimeline.pullback(t);
+				check(pull >= lastPull && pull <= 1 && (t >= cut || pull == 0), "no pullback before the late cut");
+				if (t >= snap && t < cut) closeFlash++;
+				if (t >= cut && t < snap+2.21f) wideFlash++;
+				lastPull = pull;
+			}
+			check(closeFlash > 0 && wideFlash > 0 && lastPull == 1, "both impact poses survive retiming");
+			float lastIn = 0, lastOut = 0;
+			for (int frame = 0; frame*20 < frames*Passage.EMERGE; frame++) {
+				float age = frame*20f/frames;
+				var a = Threshold.sample(enter, age);
+				var b = Threshold.sample(exit, age + Passage.RIP);
+				var c = Threshold.sample(arrive, age);
+				check(Math.abs(a.advance()-b.advance()) < .00001 && Math.abs(a.turn()-b.turn()) < .00001,
+						"same side step at both doors");
+				check(c.equals(Threshold.sample(walk, age)), "same emergence at both destinations");
+				check(a.advance() >= lastIn && c.advance() >= lastOut && a.advance() <= 1 && c.advance() <= 1,
+						"no foot reversal");
+				lastIn = a.advance();
+				lastOut = c.advance();
+			}
+			check(lastIn == 1 && lastOut == 1, "reach both marks");
+		}
+		check(Threshold.sample(arrive, Passage.EMERGE-4).weight() == 0
+				&& Threshold.sample(walk, Passage.EMERGE) == null, "release pose before returning control");
+		check(Wayfinder.hazard(Blocks.LAVA.defaultBlockState()) && Wayfinder.hazard(Blocks.CAMPFIRE.defaultBlockState())
+				&& Wayfinder.hazard(Blocks.POWDER_SNOW.defaultBlockState()) && Wayfinder.hazard(Blocks.MAGMA_BLOCK.defaultBlockState())
+				&& !Wayfinder.hazard(Blocks.GRASS_BLOCK.defaultBlockState()), "landing hazards");
+		var buf = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),
+				net.minecraft.core.RegistryAccess.EMPTY);
+		try {
+			for (var action : TravelCast.Action.values()) {
+				var packet = new TravelCast(action, 40);
+				TravelCast.CODEC.encode(buf, packet);
+				check(packet.equals(TravelCast.CODEC.decode(buf)) && !buf.isReadable(), "travel key codec");
+			}
+			for (var phase : Passage.Phase.values()) {
+				var from = new Vec3(-123.75, 73, -42.25);
+				var route = new Passage(from, from.add(96, 87, -128), phase, 4_000_000_000L);
+				var end = route.start().add(route.direction().scale(route.length()));
+				check(Math.abs(route.length() - 20) < 1e-7, "fold ignores vertical separation");
+				check(Math.abs(end.x * 8 - route.landing().x) < 1e-7
+						&& Math.abs(end.z * 8 - route.landing().z) < 1e-7, "negative coordinates at eight to one");
+				check(Math.abs(route.progress(end) - route.length()) < 1e-7 && Math.abs(route.lateral(end)) < 1e-7,
+						"diagonal arrival");
+				check(route.direction().dot(Vec3.directionFromRotation(0, route.yaw()).normalize()) > .99999, "face exit");
+				var saved = Passage.SAVE.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, route).getOrThrow();
+				check(route.equals(Passage.SAVE.parse(net.minecraft.nbt.NbtOps.INSTANCE, saved).getOrThrow()), "route survives logout");
+				Passage.WIRE.encode(buf, route);
+				check(route.equals(Passage.WIRE.decode(buf)) && !buf.isReadable(), "synced passage");
+			}
+		} finally {
+			buf.release();
 		}
 	}
 

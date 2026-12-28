@@ -14,12 +14,14 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import shouyun.codex.of.fate.client.Deathmark;
+import shouyun.codex.of.fate.client.PassageMotion;
 
 @Mixin(PlayerItemInHandLayer.class)
 abstract class DeathmarkItemsMixin {
 	@WrapMethod(method="renderArmWithItem")
 	private void codexOfFate$holdSeal(LivingEntity player, ItemStack stack, ItemDisplayContext context,
 			HumanoidArm arm, PoseStack pose, MultiBufferSource buffers, int light, Operation<Void> original) {
+		if (PassageMotion.emptyHand(player)) return;
 		if (!Deathmark.active(player)) {
 			original.call(player, stack, context, arm, pose, buffers, light);
 		} else if (arm == HumanoidArm.LEFT) {

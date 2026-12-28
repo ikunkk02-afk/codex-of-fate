@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import shouyun.codex.of.fate.client.RiftImpact;
 import shouyun.codex.of.fate.client.RestorationSeal;
 import shouyun.codex.of.fate.client.RiteLens;
+import shouyun.codex.of.fate.client.TravelView;
 
 @Mixin(GameRenderer.class)
 abstract class RiftImpactMixin {
@@ -18,5 +19,6 @@ abstract class RiftImpactMixin {
 		RiftImpact.draw(partial);
 		RestorationSeal.draw(partial);
 		RiteLens.draw(partial);
+		TravelView.draw(partial);
 	}
 }

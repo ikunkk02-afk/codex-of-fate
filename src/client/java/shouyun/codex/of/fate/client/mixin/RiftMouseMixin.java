@@ -1,5 +1,6 @@
 package shouyun.codex.of.fate.client.mixin;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
@@ -9,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import shouyun.codex.of.fate.client.RiftGesture;
 import shouyun.codex.of.fate.client.RiteScene;
+import shouyun.codex.of.fate.client.TravelView;
 
 @Mixin(MouseHandler.class)
 abstract class RiftMouseMixin {
@@ -28,7 +30,8 @@ abstract class RiftMouseMixin {
 
 	@Inject(method="turnPlayer", at=@At("HEAD"), cancellable=true)
 	private void capture(double delta, CallbackInfo ci) {
-		if (!RiteScene.blocksGameInput()) {
+		boolean braced = Minecraft.getInstance().screen == null && TravelView.steady();
+		if (!RiteScene.blocksGameInput() && !braced) {
 			if (!RiftGesture.active()) return;
 			RiftGesture.move(accumulatedDX, accumulatedDY);
 		}

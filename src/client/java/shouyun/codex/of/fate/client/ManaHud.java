@@ -17,6 +17,8 @@ final class ManaHud {
 	private static final ResourceLocation TREE = CodexOfFate.id("textures/gui/restore.png");
 	private static final ResourceLocation METEOR = CodexOfFate.id("textures/gui/meteor.png");
 	private static final ResourceLocation SEVERANCE = CodexOfFate.id("textures/gui/severance.png");
+	private static final ResourceLocation SHADOW = CodexOfFate.id("textures/gui/shadow.png");
+	private static final ResourceLocation PASSAGE = CodexOfFate.id("textures/gui/passage.png");
 	private static final ResourceLocation CRYSTAL = CodexOfFate.id("textures/gui/crystal.png");
 
 	static void icon(GuiGraphics gui, Spell spell, int x, int y, int size) {
@@ -26,6 +28,8 @@ final class ManaHud {
 			case RESTORE -> TREE;
 			case METEOR -> METEOR;
 			case SEVERANCE -> SEVERANCE;
+			case SHADOW -> SHADOW;
+			case PASSAGE -> PASSAGE;
 		};
 		gui.blit(image, x - size/2, y - size/2, size, size, 0, 0, 16, 16, 16, 16);
 	}
@@ -35,6 +39,7 @@ final class ManaHud {
 			var mc = Minecraft.getInstance();
 			var player = mc.player;
 			if (mc.options.hideGui || mc.screen != null || player == null || player.isSpectator()
+					|| TravelView.cinematic(timer.getGameTimeDeltaPartialTick(false))
 					|| !player.isAlive() || RiteScene.lowerHands()
 					|| MeteorEffects.cinematic(timer.getGameTimeDeltaPartialTick(false))) return;
 			int slot = SelectSpell.heldSlot(player);

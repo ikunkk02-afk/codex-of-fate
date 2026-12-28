@@ -26,7 +26,7 @@ public final class Mana {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % TICKS_PER_POINT != 0) return;
 			for (var player : server.getPlayerList().getPlayers()) {
-				if (player.isUsingItem() && Spell.SEVERANCE.selected(player.getUseItem())) continue;
+				if (Shadow.active(player) || player.isUsingItem() && Spell.SEVERANCE.selected(player.getUseItem())) continue;
 				int value = current(player);
 				if (value < MAX && player.isAlive()) player.setAttached(MANA, value + 1);
 			}

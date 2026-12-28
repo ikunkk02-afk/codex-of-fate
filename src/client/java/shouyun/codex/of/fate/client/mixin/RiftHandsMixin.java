@@ -25,6 +25,8 @@ import shouyun.codex.of.fate.client.CastingHands;
 import shouyun.codex.of.fate.client.Deathmark;
 import shouyun.codex.of.fate.client.RiteScene;
 import shouyun.codex.of.fate.client.MeteorEffects;
+import shouyun.codex.of.fate.client.TravelView;
+import shouyun.codex.of.fate.client.TearHands;
 
 @Mixin(ItemInHandRenderer.class)
 abstract class RiftHandsMixin {
@@ -38,6 +40,15 @@ abstract class RiftHandsMixin {
 	private void codexOfFate$hideRitualHands(float partial, PoseStack pose, MultiBufferSource.BufferSource buffers,
 			LocalPlayer player, int light, Operation<Void> original) {
 		if (RiteScene.lowerHands()) return;
+		float tear = TravelView.tear(player, partial);
+		if (tear >= 0) {
+			if (Minecraft.getInstance().gameRenderer.getMainCamera().isDetached()) return;
+			TearHands.render(player, pose, buffers, light, tear);
+			// Flush the last hand before vanilla restores the world projection.
+			buffers.endBatch();
+			return;
+		}
+		if (TravelView.hideHands()) return;
 		float lower = MeteorEffects.lowerHands(partial);
 		if (lower <= 0) {
 			original.call(partial, pose, buffers, player, light);

@@ -30,7 +30,7 @@ public record SelectSpell(int slot, Spell previous, Spell choice) implements Cus
 		PayloadTypeRegistry.playC2S().register(TYPE, CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(TYPE, (msg, context) -> {
 			var player = context.player();
-			if (!player.isAlive() || player.isSpectator() || player.isUsingItem()
+			if (!player.isAlive() || player.isSpectator() || player.isUsingItem() || TravelCast.busy(player)
 					|| msg.slot < 0 || msg.slot != heldSlot(player) || msg.previous == msg.choice) return;
 			var book = player.getInventory().getItem(msg.slot);
 			if (Spell.current(book) != msg.previous) return;

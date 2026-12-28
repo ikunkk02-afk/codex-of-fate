@@ -3,7 +3,7 @@
 	"id": "codex-of-fate",
 	"version": "${version}",
 	"name": "Codex of Fate",
-	"description": "Open the Grimoire of the Watcher and call down Final Judgment on nearby surface mobs.",
+	"description": "Wield seven spells with the Grimoire of the Watcher. Slip into shadow, tear open a Foldgate, or call down Final Judgment.",
 	"license": "MIT",
 	"icon": "assets/codex-of-fate/icon.png",
 	"environment": "*",

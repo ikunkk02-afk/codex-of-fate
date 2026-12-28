@@ -9,10 +9,10 @@ import net.minecraft.world.item.component.CustomData;
 
 public enum Spell {
 	JUDGMENT("judgment", 60), RIFT("rift", 30), RESTORE("restore", 15), METEOR("meteor", 100),
-	SEVERANCE("severance", 5);
+	SEVERANCE("severance", 5), SHADOW("shadow", 40), PASSAGE("passage", 50);
 
 	// Clockwise from twelve o'clock. Keep network ordinals independent of placement.
-	public static final List<Spell> WHEEL = List.of(JUDGMENT, SEVERANCE, RIFT, METEOR, RESTORE);
+	public static final List<Spell> WHEEL = List.of(JUDGMENT, SEVERANCE, RIFT, PASSAGE, METEOR, RESTORE, SHADOW);
 	public static final int RESTORE_TICKS = 16;
 	public final String key;
 	public final int cost;
@@ -35,6 +35,10 @@ public enum Spell {
 
 	public boolean selected(ItemStack stack) {
 		return stack.is(CodexOfFate.GRIMOIRE) && current(stack) == this;
+	}
+
+	public boolean movement() {
+		return this == SHADOW || this == PASSAGE;
 	}
 
 	public MutableComponent costText() {

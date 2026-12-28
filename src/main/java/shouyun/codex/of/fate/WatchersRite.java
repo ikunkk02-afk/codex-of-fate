@@ -35,6 +35,10 @@ public final class WatchersRite {
 	private record Rite(BlockPos altar, long start) {}
 	private static final Map<UUID, Rite> active = new HashMap<>();
 
+	static boolean active(ServerPlayer player) {
+		return active.containsKey(player.getUUID());
+	}
+
 	public record Signal(BlockPos altar, boolean start) implements CustomPacketPayload {
 		public static final Type<Signal> ID = new Type<>(CodexOfFate.id("watchers_rite"));
 		static final StreamCodec<RegistryFriendlyByteBuf, Signal> CODEC = StreamCodec.of((b,s) -> {
@@ -93,7 +97,7 @@ public final class WatchersRite {
 					|| !level.getBlockState(pos.below()).is(Blocks.CRYING_OBSIDIAN)) return InteractionResult.PASS;
 			if (!(level instanceof ServerLevel world) || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
 			if (!altar(world,pos)) return InteractionResult.PASS;
-			if (active.containsKey(p.getUUID())) return InteractionResult.CONSUME;
+			if (active(p) || TravelCast.busy(p)) return InteractionResult.CONSUME;
 			if (!p.getMainHandItem().is(Items.ECHO_SHARD) || !ready(p.getInventory())) {
 				message(p,"offer");
 				return p.getMainHandItem().isEmpty() ? InteractionResult.CONSUME : InteractionResult.PASS;

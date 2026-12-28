@@ -9,6 +9,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import shouyun.codex.of.fate.client.RiteCamera;
 import shouyun.codex.of.fate.client.MeteorCamera;
+import shouyun.codex.of.fate.client.TravelView;
+import shouyun.codex.of.fate.client.PassageCamera;
 
 @Mixin(GameRenderer.class)
 abstract class RiteFovMixin {
@@ -19,16 +21,16 @@ abstract class RiteFovMixin {
 
 	@ModifyReturnValue(method="shouldRenderBlockOutline", at=@At("RETURN"))
 	private boolean codexOfFate$hideOutline(boolean original) {
-		return original && !MeteorCamera.active();
+		return original && !MeteorCamera.active() && !TravelView.steady() && !TravelView.gliding();
 	}
 
 	@Inject(method="bobView", at=@At("HEAD"), cancellable=true)
 	private void codexOfFate$steadyLens(CallbackInfo ci) {
-		if (MeteorCamera.active()) ci.cancel();
+		if (MeteorCamera.active() || TravelView.steady() || TravelView.gliding()) ci.cancel();
 	}
 
 	@ModifyReturnValue(method="getFov", at=@At("RETURN"))
 	private double codexOfFate$riteFov(double original, Camera camera, float partial, boolean world) {
-		return world ? MeteorCamera.fov(camera, partial, RiteCamera.fov(camera, partial, original)) : original;
+		return world ? PassageCamera.fov(partial, MeteorCamera.fov(camera, partial, RiteCamera.fov(camera, partial, original))) : original;
 	}
 }

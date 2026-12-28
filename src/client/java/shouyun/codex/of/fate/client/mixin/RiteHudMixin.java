@@ -12,6 +12,7 @@ import shouyun.codex.of.fate.client.RiteScene;
 import shouyun.codex.of.fate.client.MeteorCamera;
 import shouyun.codex.of.fate.client.MeteorEffects;
 import shouyun.codex.of.fate.client.SpellWheel;
+import shouyun.codex.of.fate.client.TravelView;
 
 @Mixin(Gui.class)
 abstract class RiteHudMixin {
@@ -19,6 +20,7 @@ abstract class RiteHudMixin {
 			target="Lnet/minecraft/client/gui/LayeredDraw;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V"))
 	private boolean codexOfFate$frame(LayeredDraw hud, GuiGraphics gui, DeltaTracker timer) {
 		if (Minecraft.getInstance().screen instanceof SpellWheel) return false;
+		if (TravelView.cinematic(timer.getGameTimeDeltaPartialTick(false))) return false;
 		if (MeteorEffects.cinematic(timer.getGameTimeDeltaPartialTick(false))) {
 			MeteorCamera.frame(gui, timer.getGameTimeDeltaPartialTick(false));
 			return false;

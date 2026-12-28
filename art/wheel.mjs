@@ -11,7 +11,7 @@ const run = (...args) => execFileSync(process.execPath,[cli,...args],{stdio:'inh
 const dir = 'src/client/resources/assets/codex-of-fate/textures/gui';
 const work = 'build/wheel-pixels';
 for (const path of [dir, work]) mkdirSync(path, {recursive:true});
-for (const name of ['judgment', 'rift', 'restore', 'meteor', 'severance', 'crystal']) {
+for (const name of ['judgment', 'rift', 'restore', 'meteor', 'severance', 'shadow', 'passage', 'crystal']) {
   const png = dir+'/'+name+'.png';
   run('render','art/wheel/'+name+'.grid','--output',png,'--force');
   run('validate',png,'--profile','minecraft:gui','--min-colors','5','--max-colors','12');

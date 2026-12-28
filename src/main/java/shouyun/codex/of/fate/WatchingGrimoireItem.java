@@ -40,6 +40,11 @@ public final class WatchingGrimoireItem extends Item implements GeoItem {
 		Spell spell = Spell.current(stack);
 		lines.add(Component.translatable(spell.key).withStyle(ChatFormatting.GOLD));
 		lines.add(spell.costText().withStyle(ChatFormatting.AQUA));
+		if (spell.movement()) {
+			lines.add(Component.translatable(spell.key + ".use", Component.keybind("key.codex-of-fate.travel"))
+					.withStyle(ChatFormatting.AQUA));
+			return;
+		}
 		if (spell == Spell.SEVERANCE) {
 			lines.add(Component.translatable(spell.key + ".use", Severance.RADIUS).withStyle(ChatFormatting.GRAY));
 			lines.add(Component.translatable(spell.key + ".execute").withStyle(ChatFormatting.RED));
@@ -59,6 +64,12 @@ public final class WatchingGrimoireItem extends Item implements GeoItem {
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		Spell spell = Spell.current(stack);
+		if (TravelCast.busy(player)) return InteractionResultHolder.fail(stack);
+		if (spell.movement()) {
+			if (level.isClientSide) player.displayClientMessage(Component.translatable(spell.key + ".use",
+					Component.keybind("key.codex-of-fate.travel")), true);
+			return InteractionResultHolder.pass(stack);
+		}
 		if (spell == Spell.METEOR ? !Meteor.begin(player) : !Mana.available(player, spell))
 			return InteractionResultHolder.fail(stack);
 		player.startUsingItem(hand);
@@ -69,6 +80,7 @@ public final class WatchingGrimoireItem extends Item implements GeoItem {
 	@Override
 	public int getUseDuration(ItemStack stack, LivingEntity entity) {
 		return switch (Spell.current(stack)) {
+			case SHADOW, PASSAGE -> 0;
 			case RIFT, SEVERANCE -> 72000;
 			case RESTORE -> Spell.RESTORE_TICKS;
 			case METEOR -> Meteor.CAST;

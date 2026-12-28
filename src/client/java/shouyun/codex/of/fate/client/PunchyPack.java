@@ -34,7 +34,8 @@ public final class PunchyPack {
 					.invoke(null, CodexOfFate.MOD_ID, (BooleanSupplier) RiteScene::lowerHands);
 			api.getMethod("cameraStrength", String.class, DoubleSupplier.class)
 					.invoke(null, CodexOfFate.MOD_ID, (DoubleSupplier) () ->
-							RiteScene.lowerHands() || CastingHands.castingHand() != null ? 0 : 1);
+							RiteScene.lowerHands() || CastingHands.castingHand() != null
+									|| TravelView.gliding() || TravelView.steady() ? 0 : 1);
 			LOGGER.info("Registered Punchy hand and camera callbacks for the grimoire");
 			return true;
 		} catch (ReflectiveOperationException | LinkageError | SecurityException e) {

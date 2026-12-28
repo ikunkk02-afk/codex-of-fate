@@ -15,6 +15,7 @@ public class CodexOfFateClient implements ClientModInitializer {
 		RiftOptions.register();
 		SpellWheel.register();
 		ManaHud.register();
+		TravelView.register();
 		CastingHands.register();
 		RestorationSeal.register();
 		ReturningTerrain.register();

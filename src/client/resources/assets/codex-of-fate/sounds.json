@@ -1,4 +1,24 @@
 {
+  "fold.grip": {
+    "subtitle": "subtitles.codex-of-fate.fold.grip",
+    "sounds": [{"name":"codex-of-fate:fold/grip","preload":true}]
+  },
+  "fold.shatter": {
+    "subtitle": "subtitles.codex-of-fate.fold.shatter",
+    "sounds": [{"name":"codex-of-fate:fold/shatter","preload":true}]
+  },
+  "fold.cross": {
+    "subtitle": "subtitles.codex-of-fate.fold.cross",
+    "sounds": [{"name":"codex-of-fate:fold/cross","preload":true}]
+  },
+  "fold.release": {
+    "subtitle": "subtitles.codex-of-fate.fold.release",
+    "sounds": [{"name":"codex-of-fate:fold/release","preload":true}]
+  },
+  "fold.wind": {
+    "subtitle": "subtitles.codex-of-fate.fold.wind",
+    "sounds": [{"name":"codex-of-fate:fold/wind","preload":true}]
+  },
   "deathmark.slice": {
     "subtitle": "subtitles.codex-of-fate.deathmark.slice",
     "sounds": [

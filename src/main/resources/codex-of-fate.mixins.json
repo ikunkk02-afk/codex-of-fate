@@ -4,6 +4,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"ExampleMixin",
+		"ShadowTargetMixin", "ShadowMobMixin", "ShadowBrainMixin", "ShadowWardenMixin",
+		"ShadowStrafeMixin", "ShadowHomingMixin",
 		"DeathmarkDamageMixin"
 	],
 	"injectors": {

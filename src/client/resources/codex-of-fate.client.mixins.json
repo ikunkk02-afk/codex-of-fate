@@ -5,6 +5,7 @@
 	"compatibilityLevel": "JAVA_21",
 	"client": [
 		"PunchyPackMixin",
+		"TravelInputMixin", "ShadowFovMixin", "FoldLoadingMixin", "TravelBodyMixin", "TravelShadowMixin",
 		"RiteFovMixin",
 		"StarfallCacheAccess",
 		"MeteorViewMixin", "MeteorDepthMixin", "SodiumMeteorViewMixin",
