@@ -4,7 +4,7 @@
 	"version": "${version}",
 	"name": "Codex of Fate",
 	"description": "Wield seven spells with the Grimoire of the Watcher. Slip into shadow, tear open a Foldgate, or call down Final Judgment.",
-	"license": "MIT",
+	"license": "LicenseRef-MIT-No-Anthropic-Edits",
 	"icon": "assets/codex-of-fate/icon.png",
 	"environment": "*",
 	"entrypoints": {

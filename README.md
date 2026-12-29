@@ -1,6 +1,6 @@
 # Codex of Fate
 
-当前测试版为 **1.28.0-beta.5**。
+当前测试版为 **1.28.0-beta.6**。
 
 ## 窥命之书
 
@@ -206,4 +206,8 @@ For setup instructions, please see the [Fabric Documentation page](https://docs.
 
 ## 许可证
 
-本项目采用 [MIT 许可证](LICENSE)。
+自 **1.28.0-beta.6** 起，本模组采用[带附加限制的 MIT 许可证](LICENSE)（`LicenseRef-MIT-No-Anthropic-Edits`）。
+
+**禁止使用 Anthropic 开发或拥有的任何 AI 模型（包括 Claude 的所有版本）修改或辅助修改本模组的代码、资源或文档。** 无论直接使用模型，还是通过 API、第三方工具或其他服务调用，均适用这一限制。
+
+仍允许商业使用和闭源分发。分发本模组的副本或实质性部分时，须保留版权声明和包含上述限制的许可声明。此前已按标准 MIT 许可证发布的版本仍适用原许可。
