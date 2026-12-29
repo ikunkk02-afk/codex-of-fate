@@ -9,6 +9,7 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
 public class CodexOfFateClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		ModMenuIcon.register();
 		JudgmentEffects.register();
 		RiteScene.register();
 		MeteorEffects.register();

@@ -1,10 +1,16 @@
 # Codex of Fate
 
-当前测试版为 **1.28.0-beta.6**。
+<p align="center">
+  <img src="src/main/resources/assets/codex-of-fate/icon.gif" width="256" height="256" alt="窥命之书翻开符文书页，合上后封面上的红眼睁开">
+</p>
+
+当前测试版为 **1.28.0-beta.7**。
 
 ## 窥命之书
 
 在 Minecraft 1.21.1 的 Fabric 实例中，将本模组、Fabric API 和 GeckoLib 放进 `mods`。本项目使用 Fabric Loader 0.20.1、Fabric API 0.116.19+1.21.1 和 GeckoLib 4.9.6 的 Fabric 版测试。
+
+安装 Mod Menu 11.0.5 后，模组列表和详情页会循环播放上方的封面动画。将「屏幕效果强度」调到零可改用静态封面。
 
 Punchy! 为可选模组。1.20.0 直接使用 Punchy! 3.2c 的双手和镜头接口，无需另装兼容资源包。第一人称召书过场会隐藏手臂和手持物，保留法阵中的献祭者。主手或副手持书时由窥命之书控制施法姿势，放下书后恢复 Punchy 动画。
 
