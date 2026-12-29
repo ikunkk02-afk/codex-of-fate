@@ -1,7 +1,7 @@
 # Codex of Fate
 
 <p align="center">
-  <img src="src/main/resources/assets/codex-of-fate/icon.gif" width="256" height="256" alt="窥命之书翻开符文书页，合上后封面上的红眼睁开">
+  <img src="docs/cover.webp" width="480" alt="窥命之书翻开符文书页，合上后封面上的红眼睁开">
 </p>
 
 当前测试版为 **1.28.0-beta.7**。
